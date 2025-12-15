@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+</head>
+<body>
+    <h1>
+        Currency Converter
+    </h1>
+    <form action = "/" method="POST">
+        <label for="amount"> Amount (USD): </label>
+        <input type="number" name="amount" id="amount" required step="any" />
+
+        <label for="to_currency">Target Currency:</label>
+        <select name="to_currency" id="to_currency" required>
+            <option value="EUR">EUR</option>
+            <option value="EUR">CAD</option>
+            <option value="EUR">JPY</option>
+            <option value="EUR">AUD</option>
+        </select>
+        <button type="submit">Convert</button>
+    </form>
+
+    <h2> Conversion History</h2>
+    <table border = "1">
+        <thead>
+            <tr>
+                <th>Amount (USD)</th>
+                <th>To Currency</th>
+                <th>Converted Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in history %}
+                <tr>
+                    <td>{{record.amount}}</td>
+                    <td>{{record.to_currency}}</td>
+                    <td>{{record.converted_amount}}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
